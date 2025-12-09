@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Optional Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050816;
+      --card-bg: #0f172a;
+      --accent: #6366f1;
+      --accent-soft: #4f46e5;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-soft: #1f2937;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--border-soft);
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-text {
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      font-size: 1.1rem;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--danger));
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* LAYOUT */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 90px 18px 40px; /* top = space below navbar */
+    }
+
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.7);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw + 1rem, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-location span.icon {
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 13px 40px rgba(79, 70, 229, 0.55);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border-soft);
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .hero-contact-line {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-contact-line span {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* PHOTO CARD */
+    .photo-card {
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(239, 68, 68, 0.25), transparent 55%),
+                  var(--card-bg);
+      border-radius: 20px;
+      padding: 24px 20px 26px;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.75);
+    }
+
+    .photo-wrapper {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      padding: 4px;
+      background: conic-gradient(from 210deg, var(--accent), var(--danger), #22c55e, var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--card-bg);
+      background: #020617;
+    }
+
+    .photo-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .photo-role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .photo-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ABOUT + SKILLS */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.7);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .chip-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    /* PROJECT CARDS */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 16px 16px 18px;
+      border: 1px solid rgba(31, 41, 55, 0.85);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    .project-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .project-card p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .project-tag {
+      font-size: 0.72rem;
+      color: #a5b4fc;
+    }
+
+    /* CONTACT SECTION */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    .contact-details {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .contact-details p {
+      margin-bottom: 8px;
+    }
+
+    .contact-details span.label {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .contact-details .line {
+      margin-bottom: 4px;
+    }
+
+    .contact-form {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 16px;
+      padding: 18px 18px 20px;
+      border: 1px solid rgba(31, 41, 55, 0.85);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.75);
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      background: #020617;
+      color: var(--text-main);
+      border-radius: 8px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 7px 9px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.5);
+    }
+
+    .contact-form button {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+      color: white;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(79, 70, 229, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 13px 40px rgba(79, 70, 229, 0.6);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 18px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(31, 41, 55, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 820px) {
+      .hero,
+      .about-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .photo-card {
+        order: -1;
+      }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .nav-links {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 520px) {
+      main {
+        padding-inline: 14px;
+      }
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="logo-text">My<span>Portfolio</span></div>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO / PROFILE -->
+  <section id="hero">
+    <div class="hero">
+      <div>
+        <div class="section-subtitle">Portfolio · Student · Developer</div>
+        <h1 class="hero-title">Hi, I'm <span>Sudeep</span></h1>
+        <p class="hero-role">Student &amp; Aspiring Web Developer</p>
+
+        <div class="hero-location">
+          <span class="icon">📍</span>
+          <span>Ballari, Karnataka</span>
+        </div>
+
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:18px;">
+          I enjoy building clean, simple web pages and learning new technologies.
+          This page shows my basic profile, skills, and contact details.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact"><button class="btn-primary">Contact Me</button></a>
+          <a href="#projects"><button class="btn-ghost">View Projects</button></a>
+        </div>
+
+        <p class="hero-contact-line">
+          Email: <span>sudeepsudeeph449@gmail.com</span> · Phone: <span>9876543210</span>
+        </p>
+      </div>
+
+      <aside class="photo-card">
+        <div class="photo-wrapper">
+          <!-- IMPORTANT: put myphoto.jpg in the same folder OR change src -->
+          <img src="myphoto.jpg" alt="My Photo ">
+        </div>
+        <div class="photo-name">Sudeep</div>
+        <div class="photo-role">Web Development Student</div>
+        <div class="photo-meta">Actively learning HTML, CSS, C, and problem solving.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT + SKILLS -->
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">A quick summary of who I am and what I’m learning.</p>
+
+    <div class="about-grid">
+      <article class="card">
+        <h3>Background</h3>
+        <p>
+          I am currently studying in CSE/1st year and building my foundation in
+          programming and web technologies. I like solving problems and turning ideas
+          into simple, working projects.
+        </p>
+        <p style="margin-top:8px;">
+          My goals are to improve my coding skills, understand core concepts properly,
+          and slowly move towards real-world projects and internships.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Skills & Tools</h3>
+        <p>Technologies I’m focusing on right now:</p>
+        <div class="chip-row">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">C Programming</span>
+          <span class="chip">Basic C++ / Java </span>
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Git / VS Code</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">Some small practice projects I’ve worked on.</p>
+
+    <div class="project-grid">
+      <article class="project-card">
+        <h3>Student Registration Form</h3>
+        <p>
+          A clean HTML form that collects student details like name, course,
+          email, and contact number. Focused on proper structure and labels.
+        </p>
+        <div class="project-tag">HTML · Basic Forms</div>
+      </article>
+
+      <article class="project-card">
+        <h3>Simple Calculator (C)</h3>
+        <p>
+          Console-based calculator that performs addition, subtraction,
+          multiplication, and division using switch-case and functions.
+        </p>
+        <div class="project-tag">C Language · Logic</div>
+      </article>
+
+      <article class="project-card">
+        <h3>Portfolio Page</h3>
+        <p>
+          This very page – built using only HTML and CSS, focusing on layout,
+          responsive design, and neat styling without any frameworks.
+        </p>
+        <div class="project-tag">HTML · CSS · Layout</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-subtitle">Reach out for collaboration, questions, or feedback.</p>
+
+    <div class="contact-layout">
+      <div class="contact-details">
+        <p class="line"><span class="label">Name:</span> Sudeep</p>
+        <p class="line"><span class="label">Location:</span> Ballari, Karnataka , India </p>
+        <p class="line"><span class="label">Phone:</span> +91 9876543210</p>
+        <p class="line"><span class="label">Email:</span> sudeepsudeeph449@gmail.com</p>
+        <p style="margin-top:10px;">
+          You can use the form on the right to send a quick message, or contact me
+          directly through email or phone. I’m open to learning opportunities,
+          mini-projects, and internships.
+        </p>
+      </div>
+
+      <form class="contact-form">
+        <label for="name">Your Name</label>
+        <input id="name" type="text" placeholder="Enter your name">
+
+        <label for="email">Your Email</label>
+        <input id="email" type="email" placeholder="Enter your email">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" placeholder="Write your message here"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Your Name · Built with pure HTML &amp; CSS
+</footer>
+
+<script>
+  // Auto set year in footer
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
